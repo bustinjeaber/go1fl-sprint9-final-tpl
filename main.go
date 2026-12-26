@@ -12,7 +12,6 @@ const (
 	CHUNKS = 8
 )
 
-// generateRandomElements generates random elements.
 func generateRandomElements(size int) []int {
 	if size <= 0 {
 		return []int{}
@@ -27,7 +26,6 @@ func generateRandomElements(size int) []int {
 	return numbers
 }
 
-// maximum returns the maximum number of elements.
 func maximum(data []int) int {
 	if len(data) == 0 {
 		return 0
@@ -44,7 +42,6 @@ func maximum(data []int) int {
 	return maxValue
 }
 
-// maxChunks returns the maximum number of elements in a chunks.
 func maxChunks(data []int) int {
 	if len(data) < CHUNKS {
 		return maximum(data)
@@ -84,15 +81,15 @@ func main() {
 
 	fmt.Println("Ищем максимальное значение в один поток")
 	start := time.Now()
-	max := maximum(numbers)
+	maxVal := maximum(numbers)
 	elapsed := time.Since(start).Microseconds()
 
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", maxVal, elapsed)
 
 	fmt.Printf("Ищем максимальное значение в %d потоков\n", CHUNKS)
 	start = time.Now()
-	max = maxChunks(numbers)
+	maxVal = maxChunks(numbers)
 	elapsed = time.Since(start).Microseconds()
 
-	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", max, elapsed)
+	fmt.Printf("Максимальное значение элемента: %d\nВремя поиска: %d ms\n", maxVal, elapsed)
 }
